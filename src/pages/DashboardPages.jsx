@@ -8,6 +8,8 @@ import StatusBadge from '../components/StatusBadge'
 import ListItem from '../components/ListsItem'
 import { useMusic } from '../context/MusicContext'
 import ApiPanel from '../components/ApiPanel'
+import MinutesChart from '../components/MinutesChart'
+
 const membros = [
   { id: 'rm', nome: 'RM', nomeCompleto: 'Kim Nam-joon', funcao: 'Líder' },
   { id: 'jin', nome: 'Jin', nomeCompleto: 'Kim Seok-jin', funcao: 'Vocalista' },
@@ -109,8 +111,8 @@ function DashboardPage() {
        <ApiPanel />
      </Panel>
 
-     <Panel id="chart" title="Gráfico" className="md:min-h-80">
-       Gráfico
+     <Panel id="chart" title="Duração por música" className="md:min-h-80">
+      <MinutesChart items={musicas} />
      </Panel>
     </>
   )
