@@ -1,4 +1,4 @@
-import Header from './components/Header';
+/*import Header from './components/Header';
 import Footer from './components/Footer';
 import Menu from './components/Menu';
 import SummaryCard from './components/SummaryCard';
@@ -8,7 +8,7 @@ import StatusBadge from './components/StatusBadge';
 import DetailsToggle from './components/DetailsToggle';
 import ListItem from './components/ListsItem';
 import { useState } from 'react';
-import { musicas } from './data/musicas.js';
+import { useMusic } from './context/MusicContext.js';
 
 
 const membros = [
@@ -162,4 +162,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;*/

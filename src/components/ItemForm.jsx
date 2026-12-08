@@ -5,10 +5,14 @@ import { Link } from 'react-router-dom'
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none'
 
-function ItemForm({ onSave }) {
-  const [title, setTitle] = useState('')
-  const [minutes, setMinutes] = useState('')
-  const [isFavorite, setIsFavorite] = useState(false)
+function ItemForm({ onSave, initialValues = { title: '', minutes: 0, isFavorite: false } }) {
+  const [title, setTitle] = useState(initialValues.title || '')
+  const [minutes, setMinutes] = useState(
+    initialValues.minutes !== undefined ? String(initialValues.minutes) : ''
+  )
+  const [isFavorite, setIsFavorite] = useState(
+    initialValues.isFavorite || false
+  )
 
   const [errors, setErrors] = useState({
     title: null,
@@ -44,7 +48,7 @@ function ItemForm({ onSave }) {
     onSave({
       title: title.trim(),
       minutes: Number(minutes),
-      isFavorite: isFavorite
+      isFavorite
     })
   }
 

@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Panel from "../components/Panel";
 import ListItem from "../components/ListsItem";
 import { useMusic } from "../context/MusicContext";
@@ -11,7 +12,8 @@ const filterOptions = [
 ];
 
 function ListPage() {
-  const { musicas, resetMusicas } = useMusic();
+  const { musicas, resetMusicas, deleteMusic } = useMusic();
+  const navigate = useNavigate();
 
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -25,6 +27,16 @@ function ListPage() {
 
     if (confirmed) {
       resetMusicas();
+    }
+  }
+
+  function handleDelete(id) {
+    const confirmed = window.confirm(
+      'Tem certeza que deseja excluir esta música?'
+    );
+
+    if (confirmed) {
+      deleteMusic(id);
     }
   }
 
@@ -78,12 +90,36 @@ function ListPage() {
       ) : (
         <ul>
           {visibleMusicas.map((musica) => (
-            <ListItem
+            <li
               key={musica.id}
-              title={musica.title}
-              minutes={musica.minutes}
-              isFavorite={musica.isFavorite}
-            />
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3"
+            >
+              <div className="flex-1">
+                <ListItem
+                  title={musica.title}
+                  minutes={musica.minutes}
+                  isFavorite={musica.isFavorite}
+                />
+              </div>
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(`/editar/${musica.id}`)}
+                  className="rounded-lg border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-background"
+                >
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(musica.id)}
+                  className="rounded-lg border border-danger px-3 py-2 text-sm font-bold text-danger hover:bg-danger hover:text-background"
+                >
+                  Excluir
+                </button>
+              </div>
+            </li>
           ))}
         </ul>
       )}
