@@ -7,7 +7,7 @@ import DashboardPages from './pages/DashboardPages.jsx';
 import ListPage from './pages/ListPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
 import EditItemPage from './pages/EditItemPage.jsx';
-
+import NotFoundPage from './pages/NotFoundPage.jsx';
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -25,6 +25,7 @@ function App() {
           <Route path="/lista" element={<ListPage />} />
           <Route path="/novo" element={<NewItemPage />} />
           <Route path="/editar/:id" element={<EditItemPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
 
         <Link to="/lista">Ver todos</Link>
