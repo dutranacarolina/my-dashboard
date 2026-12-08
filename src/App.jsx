@@ -8,12 +8,21 @@ import ListPage from './pages/ListPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
 import EditItemPage from './pages/EditItemPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3"
+      >
+        Pular para o conteúdo
+      </a>
+
       <Header />
 
       <main
+        id="conteudo"
         className="grid flex-1 grid-cols-1 content-start gap-4 p-4
         md:grid-cols-2 md:grad-6 md:p-6
         xl:grid-cols-[15rem_1fr_1fr] xl:p-8"
