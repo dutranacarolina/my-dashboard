@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Panel from "../components/Panel";
 import ListItem from "../components/ListsItem";
 import { useMusic } from "../context/MusicContext";
+import { Link } from "react-router-dom";
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
@@ -85,44 +86,60 @@ function ListPage() {
         ))}
       </div>
 
-      {visibleMusicas.length === 0 ? (
-        <p className="text-muted">Nenhuma música encontrada.</p>
-      ) : (
-        <ul>
-          {visibleMusicas.map((musica) => (
-            <li
-              key={musica.id}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3"
-            >
-              <div className="flex-1">
-                <ListItem
-                  title={musica.title}
-                  minutes={musica.minutes}
-                  isFavorite={musica.isFavorite}
-                />
-              </div>
+      {musicas.length === 0 && (
+  <p className="text-muted">
+    Sua lista está vazia.{' '}
+    <Link
+      to="/novo"
+      className="font-bold text-primary hover:underline"
+    >
+      Cadastrar a primeira música
+    </Link>
+  </p>
+)}
 
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate(`/editar/${musica.id}`)}
-                  className="rounded-lg border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-background"
-                >
-                  Editar
-                </button>
+{musicas.length > 0 && visibleMusicas.length === 0 && (
+  <p className="text-muted">
+    Nenhuma música encontrada com essa busca.
+  </p>
+)}
 
-                <button
-                  type="button"
-                  onClick={() => handleDelete(musica.id)}
-                  className="rounded-lg border border-danger px-3 py-2 text-sm font-bold text-danger hover:bg-danger hover:text-background"
-                >
-                  Excluir
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+{visibleMusicas.length > 0 && (
+  <ul>
+    {visibleMusicas.map((musica) => (
+      <li
+        key={musica.id}
+        className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3"
+      >
+        <div className="flex-1">
+          <ListItem
+            title={musica.title}
+            minutes={musica.minutes}
+            isFavorite={musica.isFavorite}
+          />
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => navigate(`/editar/${musica.id}`)}
+            className="inline-flex min-h-11 items-center rounded-lg border border-primary px-3 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-background"
+          >
+            Editar
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleDelete(musica.id)}
+            className="inline-flex min-h-11 items-center rounded-lg border border-danger px-3 py-2 text-sm font-bold text-danger hover:bg-danger hover:text-background"
+          >
+            Excluir
+          </button>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
 
       <button
         type="button"
