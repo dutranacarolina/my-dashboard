@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-
+const API_URL = import.meta.env.VITE_API_URL
 function ApiPanel() {
   const [musicas, setMusicas] = useState([])
   const [loading, setLoading] = useState(true)
@@ -13,9 +13,11 @@ function ApiPanel() {
       setError('')
 
       try {
-        const resposta = await fetch(
-          'https://itunes.apple.com/search?term=BTS&entity=song&limit=5'
-        )
+        if (!API_URL) {
+         throw new Error('VITE_API_URL não está configurada')
+        }
+
+        const resposta = await fetch(API_URL)
 
         if (!resposta.ok) {
           throw new Error('Não foi possível buscar as músicas.')
